@@ -23,6 +23,13 @@ namespace WpfApplication1 {
         #endregion #Import_Button
 
         #region #Import_Drop
+        private void schedulerControl1_PreviewDragOver(object sender, DragEventArgs e) {
+            if (!e.Data.GetDataPresent(DataFormats.FileDrop))
+                return;
+            // The Scheduler rejects unknown data formats. Handle the preview event to accept files.
+            e.Effects = DragDropEffects.Copy;
+            e.Handled = true;
+        }
         private void schedulerControl1_Drop(object sender, DragEventArgs e) {
             string[] fileNames = e.Data.GetData(DataFormats.FileDrop) as string[];
             if (fileNames == null || fileNames.Length == 0)
@@ -30,7 +37,7 @@ namespace WpfApplication1 {
 
             foreach (string fileName in fileNames) {
                 if (File.Exists(fileName)) {
-                    using (Stream stream = File.Open(fileName, FileMode.Open)) {
+                    using (Stream stream = File.OpenRead(fileName)) {
                         ImportAppointments(stream);
                     }
                 }

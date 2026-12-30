@@ -7,7 +7,7 @@
 
 # WPF Scheduler - ICalendar Support
 
-This example demonstrates how to implement the ICalendar support in the [Scheduler Control](https://docs.devexpress.com/WPF/114881/controls-and-libraries/scheduler). The example window contains **Import** and **Export** buttons that allow you to save and load appointments from _.ics_ files.
+This example demonstrates how to implement the ICalendar support in the [Scheduler Control](https://docs.devexpress.com/WPF/114881/controls-and-libraries/scheduler). The example window contains **Import** and **Export** buttons that allow you to save and load appointments from _.ics_ files. You can also drop _.ics_ files onto the Scheduler to import appointments.
 
 ## Files to Review
 
