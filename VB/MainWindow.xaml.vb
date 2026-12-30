@@ -25,12 +25,19 @@ Namespace WpfApplication1
 
 #End Region  ' #Import_Button
 #Region "#Import_Drop"
+        Private Sub schedulerControl1_PreviewDragOver(ByVal sender As Object, ByVal e As DragEventArgs)
+            If Not e.Data.GetDataPresent(DataFormats.FileDrop) Then Return
+            ' The Scheduler rejects unknown data formats. Handle the preview event to accept files.
+            e.Effects = DragDropEffects.Copy
+            e.Handled = True
+        End Sub
+
         Private Sub schedulerControl1_Drop(ByVal sender As Object, ByVal e As DragEventArgs)
             Dim fileNames As String() = TryCast(e.Data.GetData(DataFormats.FileDrop), String())
             If fileNames Is Nothing OrElse fileNames.Length = 0 Then Return
             For Each fileName As String In fileNames
                 If File.Exists(fileName) Then
-                    Using stream As Stream = File.Open(fileName, FileMode.Open)
+                    Using stream As Stream = File.OpenRead(fileName)
                         ImportAppointments(stream)
                     End Using
                 End If
